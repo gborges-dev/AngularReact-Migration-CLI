@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analisador de Migração AngularJs para React</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Analisador de Migração</h1>
+        <p>Cole o código da sua **View (HTML)** e do seu **Controller (JavaScript)** nos campos abaixo. A ferramenta irá analisar as dependências e o comportamento para o processo de migração.</p>
+
+        <div class="input-section">
+            <label for="codigo-html">Código HTML (View):</label>
+            <textarea id="codigo-html" placeholder="Cole seu HTML da view aqui..." rows="15"></textarea>
+        </div>
+
+        <div class="input-section">
+            <label for="codigo-js">Código JavaScript (Controller/Directive):</label>
+            <textarea id="codigo-js" placeholder="Cole seu JavaScript do controller aqui..." rows="15"></textarea>
+        </div>
+
+        <button id="btn-analisar">Analisar e Gerar Resumo</button>
+
+        <div id="resultado" style="display:none;">
+            <div class="header-resultado">
+                <h2>Checklist de Migração:</h2>
+                <div class="copy-container">
+                    <button id="btn-copy" title="Copiar Checklist" class="copy-button" onclick="copyToClipboard()">
+                        <!-- Icone SVG de Copiar -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                    </button>
+                </div>
+            </div>
+            <pre id="json-resultado"></pre>
+        </div>
+    </div>
+    
+    <!-- Mensagem de Feedback de Cópia -->
+    <div id="feedback-message" class="feedback-message"></div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

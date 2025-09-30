@@ -1,0 +1,6 @@
+{
+  "devDependencies": {
+    "@babel/parser": "^7.28.4",
+    "@babel/plugin-transform-modules-commonjs": "^7.27.1"
+  }
+}
